@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коммерческое предложение — ООО «Корпорация» | 1С:БухОбслуживание</title>
+<style>
+  :root{
+    --ink:#12203a;
+    --ink-soft:#4a5a75;
+    --line:#e2e8f2;
+    --bg:#f6f8fc;
+    --accent:#1a3d7c;
+    --accent-2:#0f9d6a;
+    --warn:#b06a00;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    font-size:15px;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+
+  /* ---------- HEADER ---------- */
+  .top{
+    background:linear-gradient(135deg,#12203a 0%,#1a3d7c 100%);
+    color:#fff;border-radius:16px;padding:28px 28px 24px;
+    box-shadow:0 10px 30px rgba(18,32,58,.18);
+  }
+  .brand{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:16px;flex-wrap:wrap;margin-bottom:18px;
+    font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+    opacity:.85;
+  }
+  .brand strong{font-size:14px;letter-spacing:.02em}
+  h1{font-size:27px;line-height:1.2;margin:0 0 10px;font-weight:700}
+  .sub{font-size:14.5px;opacity:.85;margin:0}
+  .meta{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;opacity:.9}
+  .meta span b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:600}
+
+  /* ---------- KPI ---------- */
+  .kpi{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+    margin:22px 0 8px;
+  }
+  .kpi .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 16px 14px;position:relative;overflow:hidden;
+  }
+  .kpi .card:before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:var(--accent);
+  }
+  .kpi .card.green:before{background:var(--accent-2)}
+  .kpi .card.warn:before{background:var(--warn)}
+  .kpi .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);font-weight:600;margin-bottom:6px}
+  .kpi .value{font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+  .kpi .value small{font-size:13px;font-weight:600;color:var(--ink-soft);letter-spacing:0}
+  .kpi .hint{font-size:12px;color:var(--ink-soft);margin-top:6px}
+
+  /* ---------- BLOCKS ---------- */
+  .block{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    margin-top:16px;overflow:hidden;
+  }
+  .block > summary{
+    list-style:none;cursor:pointer;padding:18px 20px;
+    display:flex;align-items:center;gap:14px;
+    font-weight:700;font-size:16.5px;
+    user-select:none;
+  }
+  .block > summary::-webkit-details-marker{display:none}
+  .block > summary .num{
+    flex:0 0 auto;width:32px;height:32px;border-radius:9px;
+    background:#eef3fb;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;
+  }
+  .block > summary .arrow{
+    margin-left:auto;color:var(--ink-soft);font-size:12px;
+    transition:transform .18s ease;
+  }
+  .block[open] > summary .arrow{transform:rotate(180deg)}
+  .block .body{padding:0 20px 22px;border-top:1px solid var(--line);margin-top:0}
+  .body h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:20px 0 8px}
+  .body p{margin:10px 0}
+  .body ul{margin:8px 0;padding-left:20px}
+  .body li{margin:5px 0}
+  .muted{color:var(--ink-soft)}
+
+  /* ---------- TABLE ---------- */
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f6fb;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft)}
+  td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .total td{background:#eef3fb;font-weight:700}
+
+  /* ---------- TAGS ---------- */
+  .tag{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    background:#e9f7f0;color:#0f7d55;
+  }
+  .tag.blue{background:#eef3fb;color:var(--accent)}
+  .tag.gray{background:#f1f3f7;color:var(--ink-soft)}
+
+  /* ---------- STEPS ---------- */
+  .steps{counter-reset:step;margin:14px 0 6px}
+  .step{
+    position:relative;padding:14px 16px 14px 52px;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:12px;
+    background:#fbfcfe;
+  }
+  .step:before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:14px;top:14px;
+    width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step b{display:block;margin-bottom:4px}
+
+  /* ---------- CALLOUT ---------- */
+  .call{
+    border-left:4px solid var(--accent-2);background:#f2fbf7;
+    padding:14px 16px;border-radius:0 10px 10px 0;margin:16px 0;
+  }
+  .call.blue{border-color:var(--accent);background:#f2f6fd}
+  .call p:first-child{margin-top:0}
+  .call p:last-child{margin-bottom:0}
+
+  /* ---------- FOOTER ---------- */
+  .foot{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px;font-size:13.5px;color:var(--ink-soft);
+  }
+  .foot b{color:var(--ink)}
+  .foot .row{display:flex;gap:26px;flex-wrap:wrap;margin-top:8px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:780px){
+    .kpi{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:22px}
+  }
+  @media (max-width:520px){
+    .kpi{grid-template-columns:1fr}
+    .wrap{padding:16px 12px 40px}
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff;font-size:12px}
+    .wrap{max-width:none;padding:0}
+    .block{break-inside:avoid;page-break-inside:avoid}
+    .block .body{display:block !important}
+    .block > summary{cursor:default}
+    .block .arrow{display:none}
+    .top{box-shadow:none}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="top">
+    <div class="brand">
+      <strong>1С:БухОбслуживание. Облачная Бухгалтерия</strong>
+      <span>obuh.pro · 1cbo.ru</span>
+    </div>
+    <h1>Ведение бухгалтерского и&nbsp;налогового учёта<br>по&nbsp;гибридной модели</h1>
+    <p class="sub">Коммерческое предложение для ООО&nbsp;«Корпорация»</p>
+    <div class="meta">
+      <span><b>Дата</b>22 декабря 2026 г.</span>
+      <span><b>Система</b>ОСНО · прибыль 25% · НДС 22%</span>
+      <span><b>Штат</b>5 чел. (руководитель + 4 сотрудника)</span>
+      <span><b>Объём</b>150–200 документов в месяц</span>
+    </div>
+  </header>
+
+  <!-- ================= KPI ================= -->
+  <section class="kpi">
+    <div class="card">
+      <div class="label">Старт · месяцы 1–3</div>
+      <div class="value">111 530 <small>₽/мес</small></div>
+      <div class="hint">1CPNL бесплатно 3 месяца</div>
+    </div>
+    <div class="card">
+      <div class="label">С месяца 4</div>
+      <div class="value">116 530 <small>₽/мес</small></div>
+      <div class="hint">+ подписка 1CPNL 5 000 ₽</div>
+    </div>
+    <div class="card green">
+      <div class="label">Экономия</div>
+      <div class="value">97 000 <small>₽/мес</small></div>
+      <div class="hint">более 1,1 млн ₽ в год</div>
+    </div>
+    <div class="card warn">
+      <div class="label">Восстановление 2025–2026</div>
+      <div class="value">0 <small>₽</small></div>
+      <div class="hint">за счёт 1С:БО · 15–18 часов</div>
+    </div>
+  </section>
+
+  <!-- ================= 01 ================= -->
+  <details class="block" open>
+    <summary><span class="num">01</span> Суть гибридной модели <span class="arrow">▾</span></summary>
+    <div class="body">
+      <p class="muted">Рутинный ввод первички выполняет штатный сотрудник клиента. Всю экспертную часть закрывает команда 1С:БО: методологический контроль, сверку счетов-фактур по НДС, кадровый учёт, расчёт зарплаты и налогов, закрытие месяца и сдачу отчётности под ключ.</p>
+      <table>
+        <thead>
+          <tr><th>Кто</th><th>Что делает</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Сотрудник ООО «Корпорация»</b></td>
+            <td>90 покупок, 60 продаж, оформление и подписание ЭТРН (1С-ЭПД / Калуга Астрал)</td>
+          </tr>
+          <tr>
+            <td><b>Команда 1С:БО</b></td>
+            <td>Контроль и закрытие месяца (151–200 ХО), проверка НДС, «1С:Сверка», кадры и зарплата, налоги, отчётность</td>
+          </tr>
+          <tr>
+            <td><b>1CPNL</b></td>
+            <td>Управленческий контур: ДДС, ОПиУ, платёжный календарь, направления, дашборд</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="call blue">
+        <p><b>Финансовая логика.</b> Классическая модель (все 150–200 операций вводит аутсорсер) на ОСНО стоит <b>207 930 ₽/мес.</b> (тариф от 141 до 150 ХО) плюс кадровое сопровождение. В гибридной модели базовый тариф фиксируется на 30 ХО (37 530 ₽), а весь объём документов закрывается услугой «Контроль и закрытие месяца при активности 151–200 ХО» (28 000 ₽).</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- ================= 02 ================= -->
+  <details class="block" open>
+    <summary><span class="num">02</span> Распределение обязанностей <span class="arrow">▾</span></summary>
+    <div class="body">
+      <table>
+        <thead>
+          <tr><th>Участок</th><th>Сотрудник клиента</th><th>Бухгалтер 1С:БО</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Покупки ≈90/мес</b></td><td>Вводит акты, накладные, УПД; автозаполнение через «1С:Контрагент»</td><td>Контролирует счета 10, 41, 20, 26, 60, ставки НДС 22% и вычеты</td></tr>
+          <tr><td><b>Продажи ≈60/мес</b></td><td>Счета, УПД, ТОРГ-12, акты</td><td>Контроль выручки, НДС 22%, Книги продаж, отсутствие разрывов</td></tr>
+          <tr><td><b>ЭТРН</b></td><td>Формирует титулы и подписывает через ЭДО</td><td>Сопоставление ЭТРН с товарными документами для списания транспортных расходов</td></tr>
+          <tr><td><b>Списание материалов 5–10/мес</b></td><td>Передаёт данные о фактическом расходе</td><td>Оформляет списание — в рамках базового тарифа</td></tr>
+          <tr><td><b>Комплектации до 10/мес</b></td><td>Сообщает о фактах перекомплектации</td><td>Формирует документы комплектации — в рамках базового тарифа</td></tr>
+          <tr><td><b>Ручные операции до 5/мес</b></td><td>Даёт исходные данные и основания</td><td>Вводит ручные операции — в рамках базового тарифа</td></tr>
+          <tr><td><b>Авансовые отчёты до 5/мес</b></td><td>Сотрудники сдают первичку по подотчётным суммам</td><td>Оформляет авансовые отчёты — в рамках базового тарифа</td></tr>
+          <tr><td><b>Сверка с контрагентами</b></td><td>Контакты поставщиков при расхождениях</td><td>Автосверка счетов-фактур через «1С:Сверка»</td></tr>
+          <tr><td><b>Банк и р/с</b></td><td>Коммерческие платежи в банк-клиенте</td><td>Выписки через «1С:ДиректБанк», статьи ДДС, платёжки на налоги</td></tr>
+          <tr><td><b>Кадры и зарплата</b></td><td>График, отработанное время, заявления, больничные</td><td>Приказы, Т-13, зарплата 2 раза в месяц, отпускные, налоги с ФОТ</td></tr>
+          <tr><td><b>Закрытие месяца</b></td><td>Своевременный ввод первички</td><td>Закрытие счетов 20, 26, 44, 90, 91; НДС 22%, прибыль 25%; регистры</td></tr>
+          <tr><td><b>Отчётность</b></td><td>—</td><td>РСВ, 6-НДФЛ, ЕФС-1, перссведения, статистика — через «1С-Отчетность»</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- ================= 03 ================= -->
+  <details class="block" open>
+    <summary><span class="num">03</span> Что входит в тариф «Комплексный сервис» <span class="arrow">▾</span></summary>
+    <div class="body">
+      <h3>Программное обеспечение и облачная среда</h3>
+      <ul>
+        <li>Лицензия на облачную базу «1С:Бухгалтерия 8 ПРОФ/КОРП» на защищённом сервере 1cbo.1c.ru</li>
+        <li>Личный кабинет клиента и мобильное приложение «1С:БО Личный кабинет»</li>
+        <li>Ежедневное резервное копирование, защищённый доступ 24/7</li>
+      </ul>
+
+      <h3>Встроенные сервисы 1С — без доплаты</h3>
+      <ul>
+        <li><b>«1С-Отчетность»</b> — сдача отчётности в ФНС, СФР, Росстат, автопродление ЭП</li>
+        <li><b>«1С:Контрагент»</b> — проверка благонадёжности и автозаполнение реквизитов по ИНН</li>
+        <li><b>«1С:Сверка»</b> — автоматическая сверка счетов-фактур с контрагентами</li>
+        <li><b>«1С:ДиректБанк»</b> — прямой обмен платёжками и выписками с банком</li>
+      </ul>
+
+      <h3>Регламентный учёт и отчётность</h3>
+      <ul>
+        <li>Экспресс-проверка учётной базы на методологические ошибки</li>
+        <li>Книги покупок и продаж, Главная книга, налоговые регистры</li>
+        <li>Платёжные поручения и уведомления на уплату налогов (ЕНП)</li>
+        <li>Ежеквартальный отчёт руководству об остатках и задолженности</li>
+        <li>Составление и актуализация типовой учётной политики</li>
+      </ul>
+
+      <h3>Документы в рамках базового тарифа — без доплаты</h3>
+      <table>
+        <tbody>
+          <tr><td>Списание материалов</td><td class="r">5–10 документов / мес</td></tr>
+          <tr><td>Комплектации</td><td class="r">до 10 шт. / мес</td></tr>
+          <tr><td>Ввод ручных операций</td><td class="r">до 5 шт. / мес</td></tr>
+          <tr><td>Авансовые отчёты</td><td class="r">до 5 шт. / мес</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- ================= 04 ================= -->
+  <details class="block" open>
+    <summary><span class="num">04</span> Восстановление учёта за 2025 и 2026 годы — за счёт 1С:БО <span class="arrow">▾</span></summary>
+    <div class="body">
+      <div class="call">
+        <p><b>Объём и стоимость:</b> 15–18 часов работ по ставке 3 500 ₽/час = <b>52 500–63 000 ₽</b>. Эту работу 1С:БО выполняет за свой счёт — для ООО «Корпорация» она бесплатна.</p>
+      </div>
+      <h3>В объём восстановления входит</h3>
+      <ul>
+        <li>сверка учётных данных с первичными документами и банковскими выписками;</li>
+        <li>проверка корректности НДС (22% с 2026 г.), налога на прибыль (25%), взносов и НДФЛ;</li>
+        <li>проверка Книги покупок, Книги продаж и регистров налогового учёта;</li>
+        <li>исправление ошибок в проводках и восстановление отсутствующих операций;</li>
+        <li>при необходимости — уточнённая отчётность и расчёт корректировок по налогам;</li>
+        <li>подготовка базы к ведению актуального учёта в облачной 1С:БО.</li>
+      </ul>
+      <p class="muted"><b>Результат:</b> корректная учётная база за два года, защищённая от налоговых рисков, и готовность к регулярному обслуживанию без потерь.</p>
+    </div>
+  </details>
+
+  <!-- ================= 05 ================= -->
+  <details class="block" open>
+    <summary><span class="num">05</span> Бухгалтерия и финансовый учёт — запуск параллельно <span class="arrow">▾</span></summary>
+    <div class="body">
+      <p><b>Наведение порядка в бухгалтерии не ждёт завершения управленческого проекта — эти два процесса идут параллельно и усиливают друг друга.</b> Пока бухгалтерская база за 2025–2026 годы восстанавливается, в 1С уже разворачивается управленческий контур. К моменту, когда бухгалтерия выведена в корректное состояние, управленческий учёт уже настроен на реальных данных компании — и руководитель сразу получает работающую картину бизнеса, а не ждёт её через полгода.</p>
+
+      <div class="steps">
+        <div class="step">
+          <b>Шаг 1. Запуск — первые 3 месяца, параллельно</b>
+          Восстанавливаем бухгалтерский учёт за 2025–2026 гг. (за счёт 1С:БО) и одновременно бесплатно устанавливаем 1CPNL на 3 месяца с доступом к «Движению денег (ДДС)» и «Кошелькам». Настраиваем статьи, автоправила и направления по мере того, как данные встают на место.
+        </div>
+        <div class="step">
+          <b>Шаг 2. База сформирована — раскрываем управленческий контур</b>
+          Когда база восстановлена и проверена, переходим на платный тариф 1CPNL «Базовый» (5 000 ₽/мес. при оплате за 12 месяцев, 60 000 ₽/год) и подключаем ОПиУ, платёжный календарь, направления бизнеса, автоправила, дашборд «Деньги» и ИИ-финдиректора.
+        </div>
+        <div class="step">
+          <b>Шаг 3. Работа на данных</b>
+          Руководитель видит ДДС, прибыль, платёжный календарь и направления в той же 1С, где ведётся бухгалтерский учёт. Без отдельных Excel-таблиц и двойного ввода.
+        </div>
+      </div>
+
+      <div class="call blue">
+        <p><b>Главное:</b> бухгалтерия приходит в порядок — и одновременно управленческий учёт становится инструментом управления. Один поток, две ценности: чистый учёт и деньги под контролем.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- ================= 06 ================= -->
+  <details class="block" open>
+    <summary><span class="num">06</span> Финансово-управленческий учёт — 1CPNL «Базовый» <span class="arrow">▾</span></summary>
+    <div class="body">
+      <p class="muted">1CPNL.ru — расширение для 1С, которое собирает управленческий учёт прямо в вашей базе: деньги бизнеса, движение платежей, статьи ДДС и аналитика для руководителя. Отдельные таблицы Excel и двойной ввод данных не требуются.</p>
+      <table>
+        <thead><tr><th>Блок</th><th>Для чего нужен</th></tr></thead>
+        <tbody>
+          <tr><td><b>Движение денег (ДДС)</b></td><td>Сколько денег у бизнеса, откуда пришли и на что ушли. Поступления и списания по статьям за месяц и квартал. Ключ к контролю кассовых разрывов на ОСНО, где налоги платятся по календарю.</td></tr>
+          <tr><td><b>Прибыль и убытки (ОПиУ)</b></td><td>Выручка минус себестоимость и расходы = прибыль за период. Показывает, зарабатывает ли компания на самом деле, а не «деньги есть на счёте, потому что долги не платим».</td></tr>
+          <tr><td><b>Платёжный календарь</b></td><td>План платежей и поступлений на дни и недели вперёд: когда придут деньги, когда платить зарплату, налоги и поставщикам.</td></tr>
+          <tr><td><b>Направления бизнеса</b></td><td>Разделение выручки и расходов по видам деятельности. Помогает увидеть, какое направление реально приносит деньги, а какое работает в убыток.</td></tr>
+          <tr><td><b>Кошельки</b></td><td>Все деньги в одном отчёте: расчётный счёт, касса, карты, электронные кошельки. Руководитель видит «всего денег» без выписок и таблиц.</td></tr>
+          <tr><td><b>Автоправила</b></td><td>Платежи за аренду, материалы, связь сами попадают в нужные статьи ДДС. Управленческие статьи не меняют бухгалтерские — одна база 1С, без двойного ввода.</td></tr>
+          <tr><td><b>Дашборд «Деньги»</b></td><td>Текущий остаток, денежный поток, поступления и списания по статьям, сравнение с прошлыми месяцами — на одном экране.</td></tr>
+          <tr><td><b>ИИ-финдиректор</b></td><td>Помощник на нейросетях (OpenAI/ChatGPT, Claude, Google Gemini): вопросы про деньги и финансы простыми словами — без ожидания бухгалтера.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="call">
+        <p><b>Условия.</b></p>
+        <p>• <b>Внедрение и ведение</b> (настройка статей, автоправил, кошельков, направлений, загрузка начальных данных, обучение и сопровождение) — <b>40 000 ₽/мес.</b><br>
+        • <b>Разборы с руководителем входят в стоимость:</b> первые 3 месяца — еженедельно, далее — 1 раз в месяц.<br>
+        • <b>Подписка 1CPNL «Базовый»:</b> оплачивается отдельно — <b>60 000 ₽ за 12 месяцев</b> (5 000 ₽/мес.). Первые 3 месяца — бесплатно.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- ================= 07 ================= -->
+  <details class="block" open>
+    <summary><span class="num">07</span> Расчёт стоимости <span class="arrow">▾</span></summary>
+    <div class="body">
+      <table>
+        <thead>
+          <tr><th>Статья</th><th>База расчёта</th><th class="r">₽/мес</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Базовый тариф «Комплексный сервис» (ОСНО)</b></td><td>21–30 ХО · руководитель включён в тариф</td><td class="r">37 530</td></tr>
+          <tr><td><b>Кадровый учёт и зарплата</b></td><td>4 сотрудника × 1 500</td><td class="r">6 000</td></tr>
+          <tr><td><b>Контроль и закрытие месяца</b></td><td>Активность 151–200 ХО</td><td class="r">28 000</td></tr>
+          <tr><td><b>Финансовый учёт: внедрение и ведение</b></td><td>1CPNL · разборы: 3 мес. еженедельно, далее 1 раз в месяц</td><td class="r">40 000</td></tr>
+          <tr><td><b>Подписка 1CPNL «Базовый»</b></td><td>первые 3 мес. — 0 ₽ · далее 5 000 ₽</td><td class="r">0 → 5 000</td></tr>
+          <tr><td><b>Восстановление учёта 2025–2026</b></td><td>15–18 ч × 3 500 ₽ — за счёт 1С:БО</td><td class="r"><span class="tag">0 ₽</span></td></tr>
+          <tr><td><b>Лицензия на облачную 1С</b></td><td>1 пользователь</td><td class="r"><span class="tag">0 ₽</span></td></tr>
+          <tr><td><b>Сервисы 1С (Отчетность, Сверка, Контрагент, ДиректБанк)</b></td><td>1 юр. лицо (1 ИНН + 1 КПП)</td><td class="r"><span class="tag">0 ₽</span></td></tr>
+          <tr class="total"><td colspan="2">ИТОГО · месяцы 1–3</td><td class="r">111 530 ₽</td></tr>
+          <tr class="total"><td colspan="2">ИТОГО · с 4-го месяца</td><td class="r">116 530 ₽</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Подписка 1CPNL за 12 месяцев — 60 000 ₽ (оплачивается отдельно).</p>
+
+      <h3>Сравнение моделей</h3>
+      <table>
+        <thead><tr><th>Модель</th><th class="r">Стоимость</th></tr></thead>
+        <tbody>
+          <tr><td>Классическая (все 150–200 ХО вводит аутсорсер)</td><td class="r">~213 930 ₽/мес.</td></tr>
+          <tr><td>Гибридная + 1CPNL (старт / с 4-го месяца)</td><td class="r">111 530 → 116 530 ₽/мес.</td></tr>
+          <tr class="total"><td>Ваша экономия</td><td class="r">более 97 000 ₽/мес.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- ================= 08 ================= -->
+  <details class="block" open>
+    <summary><span class="num">08</span> Гарантии и бонусы при старте <span class="arrow">▾</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>Финансовая ответственность:</b> профессиональная ответственность застрахована. Штрафы и пени по вине исполнителя возмещаются в полном объёме — условие в договоре.</li>
+        <li><b>Восстановление учёта 2025–2026 — бесплатно, за счёт 1С:БО:</b> 15–18 часов по ставке 3 500 ₽/час (52 500–63 000 ₽) без оплаты со стороны заказчика.</li>
+        <li><b>Бесплатный старт управленческого учёта:</b> 1CPNL на 3 месяца бесплатно — ДДС и кошельки. Переход на платный тариф — после формирования базы.</li>
+        <li><b>Документы в рамках базового тарифа:</b> списание материалов 5–10 док./мес., комплектации до 10 шт., ручные операции до 5 шт., авансовые отчёты до 5 шт. — без доплат.</li>
+        <li><b>Контроль качества по стандартам фирмы «1С»:</b> единые регламенты сети 1С:БО, внутренний технологический аудит качества ведения баз.</li>
+        <li><b>Прозрачность:</b> журнал объёма выполненных работ доступен руководителю в личном кабинете 24/7.</li>
+        <li><b>Бесплатный вводный инструктаж:</b> обучение сотрудника корректному вводу покупок, продаж и работе с ЭТРН в 1С:БО.</li>
+        <li><b>Регулярные разборы с руководителем:</b> первые 3 месяца — еженедельно, далее — 1 раз в месяц (входит в стоимость финансового блока).</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <b>«1С:БухОбслуживание. Облачная Бухгалтерия» (ООО «Обух.про»)</b>
+    <div class="row">
+      <span>г. Москва, Волоколамское шоссе, д. 142, БЦ «Ирбис», офис 633</span>
+      <span>+7 (495) 150-33-99 · +7 (925) 325-44-58</span>
+      <span>info@obuh.pro</span>
+      <span>obuh.pro · 1cbo.ru</span>
+    </div>
+    <p style="margin:12px 0 0;font-size:12px">Предложение не является публичной офертой. Стоимость действительна на дату составления и требует подтверждения при заключении договора.</p>
+  </footer>
+
+</div>
+
+<script>
+  // В печати раскрываем все блоки
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details').forEach(function(d){ d.setAttribute('data-was-open', d.open ? '1' : '0'); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    document.querySelectorAll('details').forEach(function(d){ if(d.getAttribute('data-was-open') === '0') d.open = false; });
+  });
+</script>
+
+</body>
+</html>
